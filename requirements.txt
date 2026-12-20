@@ -1,0 +1,8 @@
+torch>=2.3
+torchvision>=0.18
+kagglehub
+grad-cam==1.5.4
+scikit-learn
+pandas
+matplotlib
+pillow
