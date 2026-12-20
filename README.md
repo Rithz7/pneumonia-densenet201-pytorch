@@ -25,7 +25,13 @@ Training: 3 epochs with only the head trained (validation AUC 0.978), then fine-
 **Caveats found while checking the run**
 - Validation (AUC 0.9997) is easier than test (0.991), so the test number is the one to quote.
 - Train and validation share no patient IDs. Some "person" numbers do appear in both train and test. None match on number plus infection type, and no image files are identical, which suggests the numbers were reused for different patients. Filenames alone can't rule out overlap, though.
-- **Grad-CAM is mixed.** Many heatmaps fall on the lung fields. Several fall on shoulders, image borders or the corner text marker instead, a known shortcut risk with this dataset. See `results/gradcam_grid.png`.
+- **Grad-CAM is mixed.** On the confident correct pneumonia cases, the heatmaps fall on the lung fields. On the errors in the grid, they fall on the timestamp text, the image corner or the "R" side marker instead. Text and markers like these are known shortcut cues in this dataset.
+
+![Test ROC and confusion matrix](results/roc_confusion.png)
+
+![Grad-CAM on test images: 4 true positives, 2 true negatives, 2 false positives, 2 false negatives](results/gradcam_grid.png)
+
+*Grad-CAM on `denseblock4`. Left to right: 4 correct pneumonia, 2 correct normal, 2 normal scans flagged as pneumonia, and 2 missed pneumonia cases. Labels show the true class and the model's probability.*
 
 ## Evaluation protocol
 
