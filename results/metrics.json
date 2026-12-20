@@ -1,0 +1,27 @@
+{
+  "n_train": 4457,
+  "n_val": 775,
+  "n_test": 624,
+  "val_auc": 0.9996899652072065,
+  "test_auc": 0.9913269778654392,
+  "test_auc_95ci": [0.9822395047465586, 0.9971036229979267],
+  "test_pr_auc": 0.9925779022729803,
+  "test_at_val_threshold": {
+    "threshold": 0.0599,
+    "accuracy": 0.9375,
+    "pneumonia_recall": 0.9897435897435898,
+    "normal_recall_specificity": 0.8504273504273504,
+    "precision": 0.9168646080760094,
+    "f1": 0.9519112207151664,
+    "TN": 199, "FP": 35, "FN": 4, "TP": 386
+  },
+  "test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.9615384615384616,
+    "pneumonia_recall": 0.9794871794871794,
+    "normal_recall_specificity": 0.9316239316239316,
+    "precision": 0.9597989949748744,
+    "f1": 0.9695431472081218,
+    "TN": 218, "FP": 16, "FN": 8, "TP": 382
+  }
+}

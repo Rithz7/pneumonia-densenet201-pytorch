@@ -4,7 +4,28 @@ A PyTorch reimplementation of my DenseNet-201 pneumonia classifier (originally T
 
 ## Results
 
-_Results will be added after the training run. Every number here comes from `results/metrics.json`._
+Single run, seed 42, on one RTX 4070 Laptop GPU (torch 2.6.0+cu124). It took 16 minutes end to end. Numbers are copied from [`results/metrics.json`](results/metrics.json).
+
+**Held-out test set (624 images: 390 pneumonia, 234 normal)**
+
+| Metric | Threshold 0.06 (chosen on validation, **headline**) | Threshold 0.5 (default, for reference) |
+|---|---|---|
+| ROC-AUC | **0.991** (95% CI 0.982–0.997) | same |
+| PR-AUC | 0.993 | same |
+| Accuracy | 93.8% | 96.2% |
+| Pneumonia recall (sensitivity) | **99.0%** (386/390) | 97.9% (382/390) |
+| Normal recall (specificity) | 85.0% (199/234) | 93.2% (218/234) |
+| Precision | 91.7% | 96.0% |
+| F1 | 0.952 | 0.970 |
+
+The headline column uses the threshold chosen on validation. The 0.5 column happens to score higher on test, but picking it for that reason would mean tuning on the test set.
+
+Training: 3 epochs with only the head trained (validation AUC 0.978), then fine-tuning stopped early after 8 epochs. The best checkpoint was fine-tuning epoch 5, with validation AUC 0.9997.
+
+**Caveats found while checking the run**
+- Validation (AUC 0.9997) is easier than test (0.991), so the test number is the one to quote.
+- Train and validation share no patient IDs. Some "person" numbers do appear in both train and test. None match on number plus infection type, and no image files are identical, which suggests the numbers were reused for different patients. Filenames alone can't rule out overlap, though.
+- **Grad-CAM is mixed.** Many heatmaps fall on the lung fields. Several fall on shoulders, image borders or the corner text marker instead, a known shortcut risk with this dataset. See `results/gradcam_grid.png`.
 
 ## Evaluation protocol
 
